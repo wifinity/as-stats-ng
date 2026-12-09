@@ -2,7 +2,7 @@
 # Upstream sources are pinned to commits; bump the ARGs below to update.
 
 # --- Fetch upstream sources ---
-FROM alpine:3.24 AS src
+FROM alpine:3.25 AS src
 ARG AS_STATS_REF=b36595b799ffe61c37ff79bca895d0bd2c109b9b
 ARG AS_STATS_GUI_REF=959c7c486d7b7e4b3aefe5eee35187949581c6bb
 ARG IP2AS_REF=408d499b580bfda9abb3cdd13d5564bea86c55cb
@@ -20,14 +20,14 @@ RUN wget -qO- https://github.com/manuelkasper/AS-Stats/archive/${AS_STATS_REF}.t
   && sed -i 's|/data/asstats/asstats/|/data/as-stats/|; s|/data/asstats/|/data/as-stats/|' www/config.inc
 
 # --- Build the Perl XS modules Alpine doesn't package ---
-FROM alpine:3.24 AS perl-build
+FROM alpine:3.25 AS perl-build
 RUN apk add --no-cache perl perl-dev perl-app-cpanminus perl-socket6 make gcc musl-dev
 RUN cpanm --notest \
       https://cpan.metacpan.org/authors/id/G/GR/GRUBER/Net-Patricia-1.24.tar.gz \
       https://cpan.metacpan.org/authors/id/E/EL/ELISA/Net-sFlow-0.11.tar.gz
 
 # --- Runtime ---
-FROM alpine:3.24
+FROM alpine:3.25
 
 LABEL org.opencontainers.image.title="as-stats-ng" \
       org.opencontainers.image.description="AS-Stats with the as-stats-gui web interface" \
